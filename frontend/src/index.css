@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+  Design-Tokens aus Figma, Seite "01 Design System".
+  Regel: Name in Figma `gruppe/name` wird zu `--color-gruppe-name`.
+  Benennung nach Aufgabe, nicht nach Farbe. Figma ist die Quelle der Wahrheit:
+  Aenderungen zuerst in Figma, dann hier.
+*/
+/* "static": alle Tokens immer ausgeben, auch wenn noch keine Klasse sie nutzt */
+@theme static {
+  /* Schrift */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Flaechen */
+  --color-background-page: #F5F7FB;
+  --color-surface-default: #FFFFFF;
+  --color-surface-subtle: #EEF3F8;
+  --color-surface-hover: #EAF1F5;
+
+  /* Text */
+  --color-text-primary: #24324B;
+  --color-text-secondary: #596579;
+  --color-text-on-action: #FFFFFF;
+
+  /* Marke und Aktionen */
+  --color-brand-navy: #24324B;
+  --color-action-primary: #087F8C;
+  --color-action-primary-hover: #066A75;
+
+  /* Status */
+  --color-status-success: #0B6B5E;
+  --color-status-success-bg: #E3F2EF;
+  --color-status-error: #B3261E;
+  --color-status-error-bg: #FDECEA;
+
+  /* Rand und Fokus */
+  --color-border-subtle: #D8DFEA;
+  --color-border-input: #6B7B90;
+  --color-focus-ring: #087F8C;
+
+  /* Navigation */
+  --color-nav-selected-bg: #E2F1F2;
+  --color-nav-selected-text: #065A63;
+
+  /* Deaktiviert */
+  --color-disabled-bg: #E6EAF0;
+  --color-disabled-text: #6B7586;
+
+  /* Abdunkelung hinter Dialogen.
+     TODO: Deckkraft in Figma pruefen (Prototyp nutzt 60 %), dann z. B. bg-scrim-backdrop/60 */
+  --color-scrim-backdrop: #24324B;
+
+  /* Radien (Figma: radius/sm = 8, radius/md = 12, radius/lg = 16) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-page);
+    color: var(--color-text-primary);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
