@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import type { Erklaerung } from '@/types/erklaerung'
+import type { Erklaerung } from '@/models/erklaerung'
 import { mockErklaerungen } from '@/mocks/erklaerungen'
 
 // FEATURE: Logik und Daten für "Meine Erklärungen".

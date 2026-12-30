@@ -1,4 +1,4 @@
-import type { Erklaerung } from '@/types/erklaerung'
+import type { Erklaerung } from '@/models/erklaerung'
 
 export const mockErklaerungen: Erklaerung[] = [
   { id: 1, jahr: 2025 },
