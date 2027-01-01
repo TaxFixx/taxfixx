@@ -5,9 +5,10 @@ import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 import '../src/index.css'
+import addonThemes from '@storybook/addon-themes'
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+  addons: [addonA11y(), addonDocs(), addonThemes()],
   parameters: {
     controls: {
       matchers: {
