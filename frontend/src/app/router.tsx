@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import ErklaerungenPage from '@/app/pages/ErklaerungenPage'
+import DeclarationsPage from '@/app/pages/DeclarationsPage'
 
 export const router = createBrowserRouter([
-  { path: '/erklaerungen', element: <ErklaerungenPage /> },
-  { path: '/', element: <Navigate to="/erklaerungen" replace /> },
+  { path: '/declarations', element: <DeclarationsPage /> },
+  { path: '/', element: <Navigate to="/declarations" replace /> },
 ])

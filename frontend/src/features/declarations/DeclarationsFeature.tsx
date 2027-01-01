@@ -1,8 +1,8 @@
-import { useErklaerungen } from './useErklaerungen'
+import { useDeclarations } from './useDeclarations'
 
 // FEATURE: Logik und Daten für "Meine Erklärungen".
-export default function ErklaerungenFeature() {
-  const { data, isPending, isError } = useErklaerungen()
+export default function DeclarationsFeature() {
+  const { data, isPending, isError } = useDeclarations()
 
   if (isPending) {
     return <p>Lade...</p>
