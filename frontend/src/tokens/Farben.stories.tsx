@@ -1,4 +1,5 @@
 import preview from '../../.storybook/preview'
+import { useTokenValue } from './useTokenValue'
 
 // Zeigt alle Farb-Tokens aus src/index.css. Vergleiche Name und Hex mit Figma, Seite "01 Design System".
 const TOKENS = [
@@ -12,10 +13,7 @@ const TOKENS = [
 ]
 
 function Swatch({ name }: { name: string }) {
-  const hex = getComputedStyle(document.documentElement)
-    .getPropertyValue(`--color-${name}`)
-    .trim()
-    .toUpperCase()
+  const hex = useTokenValue(`--color-${name}`).toUpperCase()
   return (
     <div className="w-52">
       <div
@@ -29,7 +27,9 @@ function Swatch({ name }: { name: string }) {
 }
 
 const meta = preview.meta({
-  title: 'Tokens/Farben',
+  title: 'Design System/Colors',
+  // Diese Seite zeigt nur Werte, es gibt keinen Aufruf zum Kopieren
+  parameters: { docs: { canvas: { sourceState: 'none' } } },
   render: () => (
     <div className="flex flex-wrap gap-6 p-6">
       {TOKENS.map((t) => (

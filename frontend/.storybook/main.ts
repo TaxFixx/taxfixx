@@ -12,5 +12,14 @@ export default defineMain({
     "@storybook/addon-docs",
     "@storybook/addon-themes"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Schaltet die Liste „Get started" in der Seitenleiste und im Menü ab
+  "features": {
+    "sidebarOnboardingChecklist": false,
+    "menuOnboardingChecklist": false
+  },
+  // Reihenfolge der Gruppen in der Seitenleiste
+  "storySorts": [
+    { "order": ["Design System", ["Colors", "Typography", "Spacing and Radius"], "Atoms", "Molecules", "Organisms"] }
+  ]
 });
