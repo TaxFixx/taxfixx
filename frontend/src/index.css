@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dunkles Theme: die Klasse "dark" auf dem html-Element schaltet um */
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Design-Tokens aus Figma, Seite "01 Design System".
+  Regel: Name in Figma `gruppe/name` wird zu `--color-gruppe-name`.
+  Benennung nach Aufgabe, nicht nach Farbe. Figma ist die Quelle der Wahrheit:
+  Aenderungen zuerst in Figma, dann hier.
+*/
+/* "static": alle Tokens immer ausgeben, auch wenn noch keine Klasse sie nutzt */
+@theme static {
+  /* Schrift */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Flaechen */
+  --color-background-page: #F5F7FB;
+  --color-surface-default: #FFFFFF;
+  --color-surface-subtle: #EEF3F8;
+  --color-surface-hover: #EAF1F5;
+
+  /* Text */
+  --color-text-primary: #24324B;
+  --color-text-secondary: #596579;
+  --color-text-on-action: #FFFFFF;
+
+  /* Marke und Aktionen */
+  --color-brand-navy: #24324B;
+  --color-action-primary: #087F8C;
+  --color-action-primary-hover: #066A75;
+
+  /* Status */
+  --color-status-success: #0B6B5E;
+  --color-status-success-bg: #E3F2EF;
+  --color-status-error: #B3261E;
+  --color-status-error-bg: #FDECEA;
+
+  /* Rand und Fokus */
+  --color-border-subtle: #D8DFEA;
+  --color-border-input: #6B7B90;
+  --color-focus-ring: #087F8C;
+
+  /* Navigation */
+  --color-nav-selected-bg: #E2F1F2;
+  --color-nav-selected-text: #065A63;
+
+  /* Deaktiviert */
+  --color-disabled-bg: #E6EAF0;
+  --color-disabled-text: #6B7586;
+
+  /* Abdunkelung hinter Dialogen.
+     TODO: Deckkraft in Figma pruefen (Prototyp nutzt 60 %), dann z. B. bg-scrim-backdrop/60 */
+  --color-scrim-backdrop: #24324B;
+
+  /* Schriftgroessen aus Figma, die Tailwind nicht oder anders kennt.
+     Gleich wie in Tailwind sind: text-base 16/24, text-lg 18/28, text-xl 20/28.
+     md und 1xl folgen dem Muster der Tailwind-Namen, damit cn() sie als Groesse erkennt. */
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.5rem;
+  --text-1xl: 1.375rem;
+  --text-1xl--line-height: 1.875rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.625rem;
+
+  /* Radien (Figma: radius/sm = 8, radius/md = 12, radius/lg = 16) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* Die Namen, die shadcn erwartet, zeigen auf unsere Tokens. Hier stehen keine eigenen Farben. */
+:root {
+  --background: var(--color-surface-default);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-surface-default);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-surface-default);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-action-primary);
+  --primary-foreground: var(--color-text-on-action);
+  --secondary: var(--color-surface-subtle);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-surface-subtle);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-surface-hover);
+  --accent-foreground: var(--color-text-primary);
+  --destructive: var(--color-status-error);
+  --border: var(--color-border-subtle);
+  --input: var(--color-border-input);
+  --ring: var(--color-focus-ring);
+  --radius: var(--radius-sm);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Dunkles Theme. TODO: Figma zeigt nur das helle, diese Werte sind daraus abgeleitet. */
+.dark {
+  color-scheme: dark;
+
+  --color-background-page: #121A28;
+  --color-surface-default: #1B2536;
+  --color-surface-subtle: #243148;
+  --color-surface-hover: #2A3952;
+
+  --color-text-primary: #EEF2F8;
+  --color-text-secondary: #B0BBCC;
+  --color-text-on-action: #0E1B2A;
+
+  --color-brand-navy: #C7D2E6;
+  --color-action-primary: #4CBFCA;
+  --color-action-primary-hover: #74D2DB;
+
+  --color-status-success: #62CFB9;
+  --color-status-success-bg: #16382F;
+  --color-status-error: #F5928A;
+  --color-status-error-bg: #452322;
+
+  --color-border-subtle: #35455F;
+  --color-border-input: #8796AD;
+  --color-focus-ring: #74D2DB;
+
+  --color-nav-selected-bg: #173F48;
+  --color-nav-selected-text: #8FDDE5;
+
+  --color-disabled-bg: #2A3548;
+  --color-disabled-text: #8D99AD;
+
+  --color-scrim-backdrop: #060A12;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-page);
+    color: var(--color-text-primary);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
